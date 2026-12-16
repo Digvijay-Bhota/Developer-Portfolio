@@ -44,6 +44,7 @@
 .info-card h4 { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; margin-bottom: 0.25rem; }
 .info-card a, .info-card p { font-size: 0.9rem; color: var(--text-primary); text-decoration: none; }
 .info-card a:hover { color: var(--accent-violet); }
+.info-card a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 
 /* Socials */
 .socials-label {
@@ -60,6 +61,7 @@
 }
 
 .social-btn {
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -135,7 +137,7 @@
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #44445a;
+  color: #6b7089;
 }
 
 .form-submit {
@@ -177,4 +179,10 @@
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .form-row { grid-template-columns: 1fr; }
+}
+
+.form-group input:focus-visible,
+.form-group textarea:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
 }

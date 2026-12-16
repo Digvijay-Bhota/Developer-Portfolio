@@ -14,10 +14,15 @@
   --accent-cyan: #22d3ee;
   --accent-pink: #f472b6;
   
+  /* Aliases used by the button styles */
+  --border: rgba(139, 92, 246, 0.45);
+  --glow: 0 0 20px rgba(139, 92, 246, 0.35);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
   /* Text */
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
-  --text-muted: #64748b;
+  --text-muted: #94a3b8;
   
   /* Borders & UI */
   --border-light: rgba(139, 92, 246, 0.15);
@@ -97,7 +102,7 @@ textarea:focus-visible,
 }
 
 .section {
-  padding: 6rem 0;
+  padding: 4.5rem 0;
   position: relative;
 }
 
@@ -276,6 +281,11 @@ textarea:focus-visible,
    RESPONSIVE
    ============================================ */
 @media (max-width: 768px) {
-  .section { padding: 4rem 0; }
+  .section { padding: 3rem 0; }
   .container { padding: 0 1.25rem; }
+}
+
+/* Sideways slide-ins, spinning rings and glows must not widen the page on phones */
+#main-content {
+  overflow-x: clip;
 }

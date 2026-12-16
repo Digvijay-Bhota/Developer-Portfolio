@@ -5,12 +5,12 @@ const skillGroups = [
   {
     title: 'Frontend Development',
     icon: '💻',
-    skills: ['React', 'Next.js 14', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vanilla JS']
+    skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'JavaScript']
   },
   {
     title: 'Backend Engineering',
     icon: '⚙️',
-    skills: ['Node.js', 'Express', 'Python', 'FastAPI', 'Cloudflare Workers', 'Hono']
+    skills: ['Node.js', 'Express', 'Python', 'FastAPI', 'Cloudflare Workers', 'Hono', 'REST APIs']
   },
   {
     title: 'Database & Cloud',
@@ -69,20 +69,6 @@ export default function Skills() {
               </div>
             </div>
           ))}
-
-          <div className="bento-card dsa-bento reveal bento-delay-4">
-            <div className="dsa-content">
-              <div className="bento-icon-wrap">🏆</div>
-              <div>
-                <h3 className="bento-title">Competitive Programming</h3>
-                <p className="bento-desc">Solved <strong>70+</strong> DSA problems across platforms.</p>
-                <div className="dsa-badges">
-                  <span>TechGig 2022: Rank 148</span>
-                  <span>TG3 Coding: Rank 35</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

@@ -4,12 +4,14 @@ import { getProjectBySlug } from '../data/projects';
 import MetricGrid from './MetricGrid';
 import DecisionCard from './DecisionCard';
 import ArchitectureBlock from './ArchitectureBlock';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 import './ProjectDetail.css';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const project = getProjectBySlug(slug);
+  useDocumentTitle(project ? project.title : 'Project not found');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -39,7 +41,10 @@ export default function ProjectDetail() {
         <div className="container">
           <div className="project-detail-hero">
             {project.primaryImage ? (
-              <img src={project.primaryImage} alt={`${project.title} screenshot`} className="project-detail-image" />
+              <figure className="project-detail-figure">
+                <img src={project.primaryImage} alt={project.imageAlt} width="1280" height="800" className="project-detail-image" />
+                {project.imageNote && <figcaption className="image-note">{project.imageNote}</figcaption>}
+              </figure>
             ) : (
               <div className="project-detail-image-placeholder" style={{ backgroundColor: `${project.color}15`, border: `1px solid ${project.color}30` }}>
                 <span className="project-emoji-large">{project.emoji}</span>
@@ -68,7 +73,7 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      <main className="project-detail-content">
+      <div className="project-detail-content">
         <div className="container">
           {/* Outcomes / Metrics */}
           {(project.outcome || (project.metrics && project.metrics.length > 0)) && (
@@ -139,8 +144,8 @@ export default function ProjectDetail() {
             <section className="detail-section">
               <h2 className="section-title">Gallery</h2>
               <div className="secondary-gallery">
-                {project.secondaryImages.map((img, i) => (
-                  <img key={i} src={img} alt={`Screenshot ${i + 1} for ${project.title}`} className="gallery-image" loading="lazy" decoding="async" />
+                {project.secondaryImages.map((img) => (
+                  <img key={img.src} src={img.src} alt={img.alt} className="gallery-image" loading="lazy" decoding="async" />
                 ))}
               </div>
             </section>
@@ -156,7 +161,7 @@ export default function ProjectDetail() {
             </section>
           )}
         </div>
-      </main>
+      </div>
 
       {/* GitHub / Live Project */}
       <section className="project-detail-cta detail-section-last">

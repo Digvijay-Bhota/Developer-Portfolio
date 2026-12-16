@@ -1,5 +1,5 @@
 export const projectsData = [
-  // TIER A - SELECTED WORK
+  // TIER A - MAIN PROJECTS
   {
     id: 5,
     slug: 'ai-news-intelligence',
@@ -12,8 +12,12 @@ export const projectsData = [
     tech: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'Hono', 'D1', 'KV', 'Gemini AI'],
     github: 'https://github.com/Digvijay-Bhota/ai-news-intelligence',
     link: 'https://frontend.ai-news-intelligence.workers.dev/',
-    primaryImage: '',
-    secondaryImages: [],
+    primaryImage: '/projects/ai-news-home.webp',
+    imageAlt: 'AI News Intelligence daily briefing page',
+    secondaryImages: [
+      { src: '/projects/ai-news-events.webp', alt: 'List of news events with filters and totals' },
+      { src: '/projects/ai-news-mobile.webp', alt: 'Daily briefing on a phone in dark mode' }
+    ],
     emoji: '📰',
     color: '#f59e0b',
     problem: 'The same tech story is covered by many outlets. Readers need one view of what happened, what changed and where sources differ, and the whole pipeline has to fit inside free-tier limits.',
@@ -49,14 +53,16 @@ RSS feeds → dedupe → Gemini
     title: 'TypeFlow',
     summary: 'Typing practice and certification platform with server-side scoring, verifiable certificates and Razorpay billing.',
     category: 'Full-Stack',
-    featured: true,
+    featured: false,
     status: 'Pre-launch',
     tier: 'A',
     tech: ['Next.js 15', 'React 19', 'TypeScript', 'PostgreSQL', 'Prisma', 'Supabase', 'Redis', 'Razorpay'],
     github: 'https://github.com/Digvijay-Bhota/typeflow',
     link: '',
-    primaryImage: '',
+    primaryImage: '/projects/typeflow-test.webp',
+    imageAlt: 'TypeFlow typing test in progress with live speed and accuracy',
     secondaryImages: [],
+    imageNote: 'Screenshot from a local run with a sample passage.',
     emoji: '⌨️',
     color: '#14b8a6',
     problem: 'A typing certificate is only useful if the score is hard to fake and anyone can check it.',
@@ -85,14 +91,57 @@ External:
     lessonLearned: 'With payments and certificates, every step has to be safe to repeat and possible to verify.'
   },
   {
+    id: 2,
+    slug: 'chanshal-camping',
+    title: 'Chanshal Camping & Trekking',
+    summary: 'Full-stack property and booking management platform for camping and trekking adventures.',
+    category: 'Full-Stack',
+    featured: false,
+    status: 'Completed',
+    tier: 'A',
+    tech: ['React 19', 'Node.js', 'Express', 'PostgreSQL', 'Vite', 'Razorpay'],
+    github: 'https://github.com/Digvijay-Bhota/chanshal-camping-and-trekking',
+    link: '',
+    primaryImage: '/projects/camping-bookings.webp',
+    imageAlt: 'Admin booking dashboard with status totals and a bookings table',
+    secondaryImages: [
+      { src: '/projects/camping-properties.webp', alt: 'Admin screen for managing camps and homestays' }
+    ],
+    imageNote: 'Screenshots from a local run with sample data.',
+    emoji: '🏕️',
+    color: '#10b981',
+    problem: 'Managing camping inventory and tracking capacity availability on specific dates required a robust backend rather than generic booking software.',
+    approach: 'Developed a decoupled architecture with a React/Vite frontend and a Node.js/Express backend. Designed a custom PostgreSQL schema to track availability and capacity on a per-date basis.',
+    architectureDiagramDef: `React Client
+↓
+Express API
+↓
+PostgreSQL
+
+External:
+- Razorpay`,
+    keyDecisions: [
+      'Separated frontend and backend architectures (configured for Vercel and Render) to allow independent scaling.',
+      'Designed PostgreSQL schema specifically to handle complex availability logic and prevent overbooking.',
+      'Implemented JWT-based authentication for the admin dashboard to secure inventory operations.'
+    ],
+    challenges: [
+      { label: 'Capacity Management', solution: 'Modeled database relationships to accurately reflect date-specific camp availability and capacity.' }
+    ],
+    metrics: [],
+    lessonLearned: 'Database modeling is the foundation of a booking system; getting the schema right prevents race conditions and overbooking.'
+  },
+
+  // TIER B - MORE PROJECTS
+  {
     id: 1,
     slug: 'chopal-orchard',
     title: 'Chopal Orchard',
-    summary: 'Premium e-commerce platform for an apple orchard with batch traceability and B2B integration.',
+    summary: 'Online store for an apple orchard with batch traceability and wholesale enquiries. The demo uses sample prices.',
     category: 'Full-Stack',
-    featured: true,
-    status: 'Production',
-    tier: 'A',
+    featured: false,
+    status: 'Live demo',
+    tier: 'B',
     tech: ['Next.js 14', 'PostgreSQL', 'Prisma', 'Redis', 'Razorpay', 'Tailwind CSS'],
     github: 'https://github.com/Digvijay-Bhota/chopal-orchard-website-complete',
     link: 'https://chopal-orchard-website-complete.vercel.app',
@@ -100,7 +149,7 @@ External:
     secondaryImages: [],
     emoji: '🍎',
     color: '#ef4444',
-    problem: 'The orchard needed a direct-to-consumer sales channel capable of handling high-traffic seasonal orders, secure payments, and a batch traceability system to verify apple origins.',
+    problem: 'The orchard needed a direct-to-consumer sales channel for seasonal orders with secure payments, and a batch traceability system to verify apple origins.',
     approach: 'Built a full-stack Next.js 14 application with server-side rendering for SEO. Integrated PostgreSQL via Prisma for robust inventory management and Upstash Redis for caching external APIs to prevent rate limits.',
     architectureDiagramDef: `Client
 ↓
@@ -129,83 +178,6 @@ External integrations:
     metrics: [],
     lessonLearned: 'Caching is critical even for seemingly simple third-party API integrations when traffic spikes are expected.'
   },
-  {
-    id: 2,
-    slug: 'chanshal-camping',
-    title: 'Chanshal Camping & Trekking',
-    summary: 'Full-stack property and booking management platform for camping and trekking adventures.',
-    category: 'Full-Stack',
-    featured: true,
-    status: 'Active',
-    tier: 'A',
-    tech: ['React 19', 'Node.js', 'Express', 'PostgreSQL', 'Vite', 'Razorpay'],
-    github: 'https://github.com/Digvijay-Bhota/chanshal-camping-and-trekking',
-    link: '',
-    primaryImage: '',
-    secondaryImages: [],
-    emoji: '🏕️',
-    color: '#10b981',
-    problem: 'Managing camping inventory and tracking capacity availability on specific dates required a robust backend rather than generic booking software.',
-    approach: 'Developed a decoupled architecture with a React/Vite frontend and a Node.js/Express backend. Designed a custom PostgreSQL schema to track availability and capacity on a per-date basis.',
-    architectureDiagramDef: `React Client
-↓
-Express API
-↓
-PostgreSQL
-
-External:
-- Razorpay`,
-    keyDecisions: [
-      'Separated frontend and backend architectures (deployed to Vercel and Render respectively) to allow independent scaling.',
-      'Designed PostgreSQL schema specifically to handle complex availability logic and prevent overbooking.',
-      'Implemented JWT-based authentication for the admin dashboard to secure inventory operations.'
-    ],
-    challenges: [
-      { label: 'Capacity Management', solution: 'Modeled database relationships to accurately reflect date-specific camp availability and capacity.' }
-    ],
-    metrics: [],
-    lessonLearned: 'Database modeling is the foundation of a booking system; getting the schema right prevents race conditions and overbooking.'
-  },
-  {
-    id: 3,
-    slug: 'documind',
-    title: 'DocuMind (AI Doc Scanner)',
-    summary: 'AI-powered document scanner that extracts text from images/PDFs and generates structured summaries.',
-    category: 'AI / ML',
-    featured: true,
-    status: 'Completed',
-    tier: 'A',
-    tech: ['React', 'Express', 'PostgreSQL', 'Tesseract.js', 'Gemini AI', 'JWT'],
-    github: 'https://github.com/Digvijay-Bhota/ai-doc-scanner',
-    link: '',
-    primaryImage: '',
-    secondaryImages: [],
-    emoji: '📄',
-    color: '#3b82f6',
-    problem: 'Users needed a seamless way to extract actionable insights and structured summaries from static images and large PDF documents.',
-    approach: 'Built a multi-modal processing pipeline in Node.js. It routes images to Tesseract.js for OCR and documents to pdf-parse, then pipes the extracted text to Google Gemini AI for structured summarization.',
-    architectureDiagramDef: `React Client
-↓
-Express API
-↓
-OCR / PDF Processing
-↓
-Gemini
-↓
-PostgreSQL`,
-    keyDecisions: [
-      'Used server-side OCR (Tesseract.js) to offload heavy processing from the client browser.',
-      'Integrated Google Gemini AI for reliable structured output and sentiment analysis.',
-      'Secured the API with Helmet, Express Rate Limiting, and JWT authentication.'
-    ],
-    challenges: [
-      { label: 'Multi-format Parsing', solution: 'Abstracted the parsing logic to handle images (OCR) and PDFs differently before sending a unified text stream to the LLM.' }
-    ],
-    metrics: [],
-    lessonLearned: 'Building robust AI pipelines requires strong error handling for when external LLMs or OCR engines fail to process obscure inputs.'
-  },
-
-  // TIER B - ENGINEERING INFRASTRUCTURE
   {
     id: 4,
     slug: 'codeforge-ai',
@@ -243,79 +215,43 @@ execute → review → publish`,
     metrics: [],
     lessonLearned: 'With coding agents, much of the work is in the controls around the model: approvals, permissions and safe retries.'
   },
-
-  // TIER C - SUPPORTING PROJECTS
   {
-    id: 6,
-    slug: 'amazon-project',
-    title: 'Amazon Project',
-    summary: 'Interactive frontend e-commerce clone focusing on Vanilla JS DOM manipulation.',
-    category: 'Frontend',
+    id: 3,
+    slug: 'documind',
+    title: 'DocuMind (AI Doc Scanner)',
+    summary: 'AI-powered document scanner that extracts text from images/PDFs and generates structured summaries.',
+    category: 'AI / ML',
     featured: false,
-    status: 'Learning',
-    tier: 'C',
-    tech: ['JavaScript', 'HTML5', 'CSS3'],
-    github: 'https://github.com/Digvijay-Bhota/amazon-project',
+    status: 'Completed',
+    tier: 'B',
+    tech: ['React', 'Express', 'PostgreSQL', 'Tesseract.js', 'Gemini AI', 'JWT'],
+    github: 'https://github.com/Digvijay-Bhota/ai-doc-scanner',
     link: '',
     primaryImage: '',
     secondaryImages: [],
-    emoji: '🛒',
-    color: '#f97316',
-    problem: 'Practicing pure JavaScript DOM manipulation, state management, and HTML generation without relying on modern frameworks.',
-    approach: 'Built an interactive cart and checkout flow using Vanilla JavaScript. Focused on cleanly saving data, generating dynamic HTML, and managing interactive UI states.',
-    architectureDiagramDef: '',
-    keyDecisions: [],
-    challenges: [],
+    emoji: '📄',
+    color: '#3b82f6',
+    problem: 'Users needed a seamless way to extract actionable insights and structured summaries from static images and large PDF documents.',
+    approach: 'Built a multi-modal processing pipeline in Node.js. It routes images to Tesseract.js for OCR and documents to pdf-parse, then pipes the extracted text to Google Gemini AI for structured summarization.',
+    architectureDiagramDef: `React Client
+↓
+Express API
+↓
+OCR / PDF Processing
+↓
+Gemini
+↓
+PostgreSQL`,
+    keyDecisions: [
+      'Used server-side OCR (Tesseract.js) to offload heavy processing from the client browser.',
+      'Integrated Google Gemini AI for reliable structured output and sentiment analysis.',
+      'Secured the API with Helmet, Express Rate Limiting, and JWT authentication.'
+    ],
+    challenges: [
+      { label: 'Multi-format Parsing', solution: 'Abstracted the parsing logic to handle images (OCR) and PDFs differently before sending a unified text stream to the LLM.' }
+    ],
     metrics: [],
-    lessonLearned: 'Building complex UIs without React highlights exactly why modern component-based frameworks were invented.'
-  },
-  {
-    id: 7,
-    slug: 'airbnb-clone',
-    title: 'Airbnb Clone',
-    summary: 'Frontend clone of Airbnb built to practice complex UI components and date picking.',
-    category: 'Frontend',
-    featured: false,
-    status: 'Learning',
-    tier: 'C',
-    tech: ['React', 'Material UI', 'react-date-range'],
-    github: 'https://github.com/Digvijay-Bhota/airbnb-clone',
-    link: '',
-    primaryImage: '',
-    secondaryImages: [],
-    emoji: '🏠',
-    color: '#ec4899',
-    problem: 'Learning to integrate advanced UI component libraries and manage complex date-range states.',
-    approach: 'Developed a responsive frontend using React and Material UI, integrating react-date-range for the booking experience.',
-    architectureDiagramDef: '',
-    keyDecisions: [],
-    challenges: [],
-    metrics: [],
-    lessonLearned: 'Material UI drastically speeds up development but requires careful custom styling to avoid looking generic.'
-  },
-  {
-    id: 8,
-    slug: 'todo-app',
-    title: 'Todo App',
-    summary: 'Minimalist task management application focusing on fast interactions.',
-    category: 'Frontend',
-    featured: false,
-    status: 'Learning',
-    tier: 'C',
-    tech: ['React 19', 'Vite', 'Supabase', 'Framer Motion'],
-    github: 'https://github.com/Digvijay-Bhota/todo-app',
-    link: '',
-    primaryImage: '',
-    secondaryImages: [],
-    emoji: '✅',
-    color: '#06b6d4',
-    problem: 'Needed a playground for testing React 19 features, Vite tooling, and Supabase integration.',
-    approach: 'Built a highly interactive list with Framer Motion for fluid animations and Supabase for persistent data storage.',
-    architectureDiagramDef: '',
-    keyDecisions: [],
-    challenges: [],
-    metrics: [],
-    lessonLearned: 'Supabase provides an incredibly fast path from frontend prototyping to a real persistent database.'
+    lessonLearned: 'Building robust AI pipelines requires strong error handling for when external LLMs or OCR engines fail to process obscure inputs.'
   }
 ];
 

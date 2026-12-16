@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
 const links = [
@@ -11,10 +12,13 @@ const links = [
 
 const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'contact'];
 
+const SHORTCUT = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   // Scroll-spy, throttled to one measurement per animation frame instead of
   // running 5 getBoundingClientRect() reads on every raw scroll event.
@@ -63,13 +67,15 @@ export default function Navbar() {
   const handleNav = (href) => {
     setMenuOpen(false);
     const id = href.replace('#', '');
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const section = document.getElementById(id);
+    if (section) section.scrollIntoView({ behavior: 'smooth' });
+    else navigate(`/${href}`); // not on the home page: go there first
   };
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-container">
-        <a className="nav-logo" href="#home" onClick={() => handleNav('#home')}>
+        <a className="nav-logo" href="/#home" aria-label="Digvijay Bhota, home" onClick={(e) => { e.preventDefault(); handleNav('#home'); }}>
           <span className="logo-bracket">&lt;</span>
           DB
           <span className="logo-bracket">/&gt;</span>
@@ -79,7 +85,7 @@ export default function Navbar() {
           {links.map(l => (
             <li key={l.href}>
               <a
-                href={l.href}
+                href={`/${l.href}`}
                 className={active === l.href.replace('#', '') ? 'nav-link active' : 'nav-link'}
                 onClick={(e) => { e.preventDefault(); handleNav(l.href); }}
               >
@@ -87,14 +93,16 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li>
+          <li className="nav-cmd-item">
             <button
+              type="button"
               className="nav-cmd-toggle"
               onClick={() => window.dispatchEvent(new Event('openCmd'))}
-              title="Command Palette (Cmd+K)"
+              title={`Search (${SHORTCUT})`}
+              aria-label="Search this site"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <span>⌘K</span>
+              <span>{SHORTCUT}</span>
             </button>
           </li>
           <li>

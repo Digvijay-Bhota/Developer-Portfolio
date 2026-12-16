@@ -4,7 +4,7 @@ import './Contact.css';
 
 const socials = [
   { label: 'GitHub', href: 'https://github.com/Digvijay-Bhota', icon: '⭐' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/digvijay-bhota/', icon: '💼' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/digvijay-bhota/', icon: '💼' },
   { label: 'Instagram', href: 'https://www.instagram.com/__digvijay__007/', icon: '📸' },
   { label: 'X', href: 'https://x.com/BhotaDigvijay', icon: '🐦' }
 ];
