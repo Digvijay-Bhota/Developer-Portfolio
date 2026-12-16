@@ -1,6 +1,90 @@
 export const projectsData = [
   // TIER A - SELECTED WORK
   {
+    id: 5,
+    slug: 'ai-news-intelligence',
+    title: 'AI News Intelligence',
+    summary: 'Live tech-news app that groups coverage into events and writes AI briefs, running on Cloudflare\'s free tier.',
+    category: 'Full-Stack',
+    featured: true,
+    status: 'Live',
+    tier: 'A',
+    tech: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'Hono', 'D1', 'KV', 'Gemini AI'],
+    github: 'https://github.com/Digvijay-Bhota/ai-news-intelligence',
+    link: 'https://frontend.ai-news-intelligence.workers.dev/',
+    primaryImage: '',
+    secondaryImages: [],
+    emoji: '📰',
+    color: '#f59e0b',
+    problem: 'The same tech story is covered by many outlets. Readers need one view of what happened, what changed and where sources differ, and the whole pipeline has to fit inside free-tier limits.',
+    approach: 'An hourly cron Worker fetches RSS feeds, removes duplicates, enriches articles with Google Gemini and clusters them into events. A Next.js frontend Worker calls the backend over a service binding with signed requests, so browsers never reach it directly.',
+    architectureDiagramDef: `Browser
+↓
+Next.js frontend Worker
+↓  signed requests
+Hono API Worker
+↓
+D1 + KV
+
+Hourly cron:
+RSS feeds → dedupe → Gemini
+→ events and briefs`,
+    keyDecisions: [
+      'Precomputed the event list views into KV after each hourly run, so public event pages do not scan the database.',
+      'Capped external fetches and database operations per cron run below platform limits, carrying any backlog to the next run.',
+      'Rate-limited read routes in memory to avoid database writes on every read, while write routes stay database-backed.',
+      'Ranked the For You feed in the browser, so the ranking profile is never uploaded.'
+    ],
+    challenges: [
+      { label: 'Free-Tier AI Limits', solution: 'A model router puts a rate-limited Gemini model on cooldown and defers work instead of failing the run.' },
+      { label: 'Failing News Feeds', solution: 'A per-source circuit breaker backs off from feeds that keep failing, for example with HTTP 403.' },
+      { label: 'Cache Write Quota', solution: 'Requests are now served uncached when a KV write fails, and writes on the request path were reduced.' }
+    ],
+    metrics: [],
+    lessonLearned: 'Free-tier limits are design inputs: fetches, queries and cache writes need a budget from the start.'
+  },
+  {
+    id: 9,
+    slug: 'typeflow',
+    title: 'TypeFlow',
+    summary: 'Typing practice and certification platform with server-side scoring, verifiable certificates and Razorpay billing.',
+    category: 'Full-Stack',
+    featured: true,
+    status: 'Pre-launch',
+    tier: 'A',
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'PostgreSQL', 'Prisma', 'Supabase', 'Redis', 'Razorpay'],
+    github: 'https://github.com/Digvijay-Bhota/typeflow',
+    link: '',
+    primaryImage: '',
+    secondaryImages: [],
+    emoji: '⌨️',
+    color: '#14b8a6',
+    problem: 'A typing certificate is only useful if the score is hard to fake and anyone can check it.',
+    approach: 'Built a Next.js app with English, Hindi and code typing. The typing engine runs in the browser, and the server calculates the score from the submitted keystroke trace before a certificate can be issued.',
+    architectureDiagramDef: `Browser typing engine
+↓  keystroke trace
+Next.js server (scoring)
+↓
+Prisma → PostgreSQL
+
+External:
+- Supabase Auth and Storage
+- Redis (rate limits)
+- Razorpay (payments and webhooks)`,
+    keyDecisions: [
+      'Calculated WPM on the server instead of trusting the number reported by the browser.',
+      'Kept application tables server-only, with row-level security enabled and public API access revoked.',
+      'Added a guard that stops preview and local environments from using production infrastructure.'
+    ],
+    challenges: [
+      { label: 'Repeated Payment Webhooks', solution: 'Subscription events are tracked by provider event ID, so a redelivered webhook is skipped.' },
+      { label: 'Hindi Names on Certificates', solution: 'Embedded a subset of a Devanagari font so names render correctly in the certificate PDF.' },
+      { label: 'Certificate Verification', solution: 'Each certificate carries a QR code linking to a public verification page.' }
+    ],
+    metrics: [],
+    lessonLearned: 'With payments and certificates, every step has to be safe to repeat and possible to verify.'
+  },
+  {
     id: 1,
     slug: 'chopal-orchard',
     title: 'Chopal Orchard',
@@ -126,57 +210,38 @@ PostgreSQL`,
     id: 4,
     slug: 'codeforge-ai',
     title: 'CodeForge AI',
-    summary: 'Engineering foundation for an autonomous software-engineering AI agent platform.',
+    summary: 'AI coding agent for GitHub tasks, with human approval and review before anything is published.',
     category: 'Backend / Infrastructure',
     featured: false,
-    status: 'Phase 0',
+    status: 'Local MVP',
     tier: 'B',
-    tech: ['FastAPI', 'Python', 'PostgreSQL', 'Pytest', 'Ruff', 'Mypy'],
+    tech: ['FastAPI', 'Python', 'PostgreSQL', 'Redis', 'React', 'TypeScript', 'Docker'],
     github: 'https://github.com/Digvijay-Bhota/codeforge-ai',
     link: '',
     primaryImage: '',
     secondaryImages: [],
     emoji: '🤖',
     color: '#8b5cf6',
-    problem: 'Building autonomous AI coding agents requires a rock-solid, observable, and secure backend foundation before intelligent features can be safely added.',
-    approach: 'Developed the Phase 0 infrastructure using FastAPI and Pydantic. Implemented rigorous static analysis and CI pipelines to ensure absolute architectural discipline.',
-    architectureDiagramDef: '',
+    problem: 'An agent that can change a repository is risky unless a person controls what runs and what gets published.',
+    approach: 'Built a FastAPI service with a GitHub App integration, a background worker and a React review console. Tasks are planned, wait for approval, and generated changes pass a review gate before publication. It runs locally with Docker Compose.',
+    architectureDiagramDef: `GitHub / React console
+↓
+FastAPI API
+↓
+PostgreSQL + Redis queue
+↓
+Worker: plan → approval →
+execute → review → publish`,
     keyDecisions: [
-      'Enforced strict typing with Mypy and linting with Ruff from Day 1 to prevent technical debt in a complex agentic system.',
-      'Used Pydantic Settings for environment-variable-driven configuration without hard-coded secrets.',
-      'Set up Pytest with asyncio support to prepare for heavy asynchronous LLM API calls.'
+      'Scoped each GitHub token to one repository with only the permissions that operation needs.',
+      'Delivered GitHub side effects through a durable outbox, so retries do not create duplicates.',
+      'Kept test execution disabled by default, with Docker and gVisor sandboxes as opt-in executors.'
     ],
-    challenges: [],
-    metrics: [],
-    lessonLearned: 'A strong engineering foundation with strict CI/CD and linting is critical before writing the actual "AI" logic.'
-  },
-  {
-    id: 5,
-    slug: 'ai-news-intelligence',
-    title: 'AI News Intelligence',
-    summary: 'Cloudflare Workers edge API for high-performance data aggregation.',
-    category: 'Backend / Infrastructure',
-    featured: false,
-    status: 'Phase 0',
-    tier: 'B',
-    tech: ['Cloudflare Workers', 'Hono', 'D1', 'KV', 'TypeScript'],
-    github: 'https://github.com/Digvijay-Bhota/ai-news-intelligence',
-    link: '',
-    primaryImage: '',
-    secondaryImages: [],
-    emoji: '📰',
-    color: '#f59e0b',
-    problem: 'News aggregation APIs require ultra-low latency, aggressive caching, and robust security to prevent malicious scraping.',
-    approach: 'Architected an edge-first API using Cloudflare Workers and Hono. Integrated D1 for SQL storage and KV namespaces for sub-millisecond caching.',
-    architectureDiagramDef: '',
-    keyDecisions: [
-      'Adopted Cloudflare Workers for global low-latency execution and zero cold starts.',
-      'Implemented HMAC signatures and Nonce replay protection to secure internal endpoints.',
-      'Used TypeScript and Vitest to ensure type safety and testability in the edge environment.'
+    challenges: [
+      { label: 'Lost or Stuck Jobs', solution: 'The worker recovers jobs that were lost from the queue or ran out of retries.' }
     ],
-    challenges: [],
     metrics: [],
-    lessonLearned: 'Building for the edge requires rethinking state and database access patterns compared to traditional Node servers.'
+    lessonLearned: 'With coding agents, much of the work is in the controls around the model: approvals, permissions and safe retries.'
   },
 
   // TIER C - SUPPORTING PROJECTS
