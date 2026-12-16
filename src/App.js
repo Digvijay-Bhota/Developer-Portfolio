@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,12 +9,22 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectDetail from './components/ProjectDetail';
 import Cursor from './components/Cursor';
-import Loader, { LOADER_DURATION_MS } from './components/Loader';
 import CommandPalette from './components/CommandPalette';
+import NotFound from './components/NotFound';
+import useDocumentTitle from './hooks/useDocumentTitle';
 import './App.css';
 
 // Homepage component (all sections on one page)
 function HomePage() {
+  const { hash, key } = useLocation();
+  useDocumentTitle();
+
+  // Arriving from another page with /#section: scroll there once it has rendered.
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, key]);
+
   return (
     <>
       <a href="#main-content" className="skip-link">Skip to content</a>
@@ -49,15 +59,7 @@ function PageLayout({ children }) {
 
 // Main App component with routing
 function App() {
-  const [loading, setLoading] = useState(true);
   const [cmdOpen, setCmdOpen] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), LOADER_DURATION_MS);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) return <Loader />;
 
   return (
     <BrowserRouter>
@@ -72,6 +74,14 @@ function App() {
                 <ProjectDetail />
               </PageLayout>
             } 
+          />
+          <Route
+            path="*"
+            element={
+              <PageLayout>
+                <NotFound />
+              </PageLayout>
+            }
           />
         </Routes>
       </div>

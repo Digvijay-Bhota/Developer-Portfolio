@@ -1,40 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './Hero.css';
-
-const ROLES = [
-  'Full Stack Developer',
-  'Product Engineer',
-  'AI Systems Builder',
-  'Backend Engineer',
-];
 
 export default function Hero() {
   const canvasRef = useRef(null);
-  const [roleIdx, setRoleIdx] = useState(0);
-  const [displayed, setDisplayed] = useState('');
-  const [typing, setTyping] = useState(true);
-
-  // Typewriter effect
-  useEffect(() => {
-    const role = ROLES[roleIdx];
-    let timeout;
-    if (typing) {
-      if (displayed.length < role.length) {
-        timeout = setTimeout(() => setDisplayed(role.slice(0, displayed.length + 1)), 70);
-      } else {
-        timeout = setTimeout(() => setTyping(false), 1800);
-      }
-    } else {
-      if (displayed.length > 0) {
-        timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40);
-      } else {
-        setRoleIdx((roleIdx + 1) % ROLES.length);
-        setTyping(true);
-      }
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, typing, roleIdx]);
-
   // Animated particle canvas
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -141,33 +110,15 @@ export default function Hero() {
         </h1>
 
         <h2 className="hero-role">
-          <span className="role-prefix">a </span>
-          <span className="role-text">{displayed}</span>
-          <span className="cursor-blink">|</span>
+          <span className="role-text">Full-Stack Developer</span>
+          <span className="role-stack">React · Node.js · PostgreSQL</span>
         </h2>
 
         <p className="hero-desc">
-          I build <strong>real software products and engineering systems</strong>.
-          Skilled in React, Node.js, Python, and cloud infrastructure — I turn
-          complex problems into scalable digital experiences.
+          I build web applications end to end, from the interface to the database.
+          My latest, <Link to="/project/ai-news-intelligence">AI News Intelligence</Link>, is
+          live on Cloudflare Workers.
         </p>
-
-        <div className="hero-stats">
-          <div className="stat">
-            <span className="stat-num">7+</span>
-            <span className="stat-label">Projects</span>
-          </div>
-          <div className="stat-divider" />
-          <div className="stat">
-            <span className="stat-num">70+</span>
-            <span className="stat-label">DSA Solved</span>
-          </div>
-          <div className="stat-divider" />
-          <div className="stat">
-            <span className="stat-num">No: 35</span>
-            <span className="stat-label">TG3 Coding 2022</span>
-          </div>
-        </div>
 
         <div className="hero-actions">
           <a
@@ -175,9 +126,10 @@ export default function Hero() {
             className="btn-primary"
             download
           >
-            <span>⬇ Download CV</span>
+            <span>⬇ Download Resume</span>
           </a>
           <button
+            type="button"
             className="btn-outline"
             onClick={() => scrollToSection('projects')}
           >
@@ -185,22 +137,9 @@ export default function Hero() {
           </button>
         </div>
 
-        <div
-          className="hero-scroll-hint"
-          role="button"
-          tabIndex={0}
-          onClick={() => scrollToSection('about')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              scrollToSection('about');
-            }
-          }}
-        >
-          <div className="scroll-mouse">
-            <div className="scroll-wheel" />
-          </div>
-          <span>Scroll to explore</span>
+        <div className="hero-social">
+          <a href="https://github.com/Digvijay-Bhota" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://linkedin.com/in/digvijay-bhota/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
 
@@ -213,10 +152,10 @@ export default function Hero() {
         </div>
         <pre className="code-content">
 {`const digvijay = {
-  role: "Product Engineer",
-  focus: ["AI Systems", "Full-Stack", 
-          "Backend", "Cloud Infra"],
-  passion: "Robust Architecture",
+  role: "Full-Stack Developer",
+  stack: ["React", "Node.js",
+          "PostgreSQL"],
+  location: "Mohali, India",
   available: true 🚀
 }`}
         </pre>

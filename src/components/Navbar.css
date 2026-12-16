@@ -26,6 +26,7 @@
 }
 
 .nav-logo {
+  min-height: 44px;
   font-family: 'Syne', sans-serif;
   font-size: 1.4rem;
   font-weight: 800;
@@ -53,19 +54,21 @@
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.9rem;
   font-weight: 500;
   color: #8888a8;
   text-decoration: none;
   transition: color 0.3s;
   position: relative;
-  padding-bottom: 4px;
 }
 
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: 0;
+  bottom: 8px;
   left: 0;
   width: 0;
   height: 1px;
@@ -82,6 +85,9 @@
 }
 
 .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.5rem 1.25rem;
   background: linear-gradient(135deg, #7c3aed, #a855f7);
   color: white;
@@ -117,26 +123,43 @@
 }
 
 @media (max-width: 768px) {
-  .hamburger { display: flex; }
+  .hamburger {
+    display: flex;
+    position: relative;
+    z-index: 2; /* stays above the open menu so it can close it */
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
 
+  /* The closed menu is hidden in place. Parking it off-screen made phones scroll sideways. */
   .nav-links {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
+    z-index: 1;
     height: 100vh;
-    width: 280px;
+    height: 100dvh;
+    width: min(280px, 80vw);
     background: #0d0d24;
     flex-direction: column;
     justify-content: center;
-    gap: 2rem;
+    gap: 1rem;
     padding: 2rem;
-    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border-left: 1px solid rgba(124, 58, 237, 0.2);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s;
   }
 
-  .nav-links.open { right: 0; }
+  .nav-links.open { visibility: visible; opacity: 1; }
 
   .nav-link { font-size: 1.1rem; }
+
+  /* Keyboard shortcuts mean nothing on a phone */
+  .nav-cmd-item { display: none; }
 }
 
 .nav-cmd-toggle {
@@ -146,6 +169,7 @@
   background: rgba(124, 58, 237, 0.1);
   border: 1px solid rgba(124, 58, 237, 0.2);
   color: var(--text-secondary);
+  min-height: 44px;
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
   cursor: pointer;
