@@ -289,3 +289,6 @@ textarea:focus-visible,
 #main-content {
   overflow-x: clip;
 }
+
+/* Wide section headers keep their intro text at a readable width */
+.skills-subtitle, .projects-subtitle, .contact-subtitle { max-width: 600px; margin-left: auto; margin-right: auto; }

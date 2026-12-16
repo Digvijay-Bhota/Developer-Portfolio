@@ -246,3 +246,10 @@
   .hero-actions { flex-direction: column; }
   .btn-primary, .btn-outline { text-align: center; justify-content: center; }
 }
+
+/* Name on its own line; on desktop it fits one line beside the code card */
+.hero-name { display: block; width: fit-content; }
+
+@media (min-width: 900px) {
+  .hero-title { max-width: 820px; font-size: clamp(2.75rem, 4.6vw, 3.9rem); }
+}
