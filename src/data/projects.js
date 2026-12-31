@@ -4,7 +4,7 @@ export const projectsData = [
     id: 5,
     slug: 'ai-news-intelligence',
     title: 'AI News Intelligence',
-    summary: 'Live tech-news app that groups coverage into events writes AI briefs and explains stories in plain words, running on Cloudflare\'s free tier.',
+    summary: 'Live tech-news app that groups coverage into events, writes AI briefs and explains stories in plain words, running on Cloudflare\'s free tier.',
     category: 'Full-Stack',
     featured: true,
     status: 'Live',
