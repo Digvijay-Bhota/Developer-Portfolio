@@ -4,7 +4,7 @@ export const projectsData = [
     id: 5,
     slug: 'ai-news-intelligence',
     title: 'AI News Intelligence',
-    summary: 'Live tech-news app that groups coverage into events and writes AI briefs, running on Cloudflare\'s free tier.',
+    summary: 'Live tech-news app that groups coverage into events writes AI briefs and explains stories in plain words, running on Cloudflare\'s free tier.',
     category: 'Full-Stack',
     featured: true,
     status: 'Live',
@@ -20,6 +20,7 @@ export const projectsData = [
     ],
     emoji: '📰',
     color: '#f59e0b',
+    outcome: 'Readers new to a topic can press "Explain this simply" on an event page to get a few plain sentences and up to three hard words explained. The answer is labelled as AI-written, with the sources next to it.',
     problem: 'The same tech story is covered by many outlets. Readers need one view of what happened, what changed and where sources differ, and the whole pipeline has to fit inside free-tier limits.',
     approach: 'An hourly cron Worker fetches RSS feeds, removes duplicates, enriches articles with Google Gemini and clusters them into events. A Next.js frontend Worker calls the backend over a service binding with signed requests, so browsers never reach it directly.',
     architectureDiagramDef: `Browser
@@ -37,12 +38,14 @@ RSS feeds → dedupe → Gemini
       'Precomputed the event list views into KV after each hourly run, so public event pages do not scan the database.',
       'Capped external fetches and database operations per cron run below platform limits, carrying any backlog to the next run.',
       'Rate-limited read routes in memory to avoid database writes on every read, while write routes stay database-backed.',
-      'Ranked the For You feed in the browser, so the ranking profile is never uploaded.'
+      'Ranked the For You feed in the browser, so the ranking profile is never uploaded.',
+      'Generated plain-language explanations only on click and cached them by story version, with a per-visitor limit and a daily cap to protect the AI quota.'
     ],
     challenges: [
       { label: 'Free-Tier AI Limits', solution: 'A model router puts a rate-limited Gemini model on cooldown and defers work instead of failing the run.' },
       { label: 'Failing News Feeds', solution: 'A per-source circuit breaker backs off from feeds that keep failing, for example with HTTP 403.' },
-      { label: 'Cache Write Quota', solution: 'Requests are now served uncached when a KV write fails, and writes on the request path were reduced.' }
+      { label: 'Cache Write Quota', solution: 'Requests are now served uncached when a KV write fails, and writes on the request path were reduced.' },
+      { label: 'Untrusted Text in AI Prompts', solution: 'News text is marked as data in the prompt, the reply is checked before use, and any hard word not found in the story brief is dropped.' }
     ],
     metrics: [],
     lessonLearned: 'Free-tier limits are design inputs: fetches, queries and cache writes need a budget from the start.'
