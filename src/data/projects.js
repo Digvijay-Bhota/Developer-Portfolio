@@ -12,6 +12,7 @@ export const projectsData = [
     tech: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'Hono', 'D1', 'KV', 'Gemini AI'],
     github: 'https://github.com/Digvijay-Bhota/ai-news-intelligence',
     link: 'https://frontend.ai-news-intelligence.workers.dev/',
+    video: 'https://www.youtube.com/watch?v=UWQba_G2C5M',
     primaryImage: '/projects/ai-news-home.webp',
     imageAlt: 'AI News Intelligence daily briefing page',
     secondaryImages: [

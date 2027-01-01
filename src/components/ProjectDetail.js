@@ -173,6 +173,11 @@ export default function ProjectDetail() {
                 Live Demo ↗
               </a>
             )}
+            {project.video && (
+              <a href={project.video} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                Demo Video ↗
+              </a>
+            )}
             {project.github && project.github !== '#' && (
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
                 GitHub Repository ↗
