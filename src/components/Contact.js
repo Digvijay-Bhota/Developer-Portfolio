@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import './Contact.css';
 
 const socials = [
+  { label: 'Website', href: 'https://pahadiroots.com.de', icon: '🌐' },
   { label: 'GitHub', href: 'https://github.com/Digvijay-Bhota', icon: '⭐' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/digvijay-bhota/', icon: '💼' },
   { label: 'Instagram', href: 'https://www.instagram.com/__digvijay__007/', icon: '📸' },

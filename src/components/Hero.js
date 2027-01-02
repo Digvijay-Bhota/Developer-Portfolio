@@ -138,6 +138,7 @@ export default function Hero() {
         </div>
 
         <div className="hero-social">
+          <a href="https://pahadiroots.com.de" target="_blank" rel="noopener noreferrer">Website ↗</a>
           <a href="https://github.com/Digvijay-Bhota" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="https://linkedin.com/in/digvijay-bhota/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
